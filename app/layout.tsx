@@ -5,6 +5,7 @@ import { ToastProvider } from '@/lib/toast'
 import { AuthProvider } from '@/lib/auth-context'
 import { Analytics } from '@vercel/analytics/react'
 import StructuredData from '@/components/StructuredData'
+import DesignSwitch from '@/components/DesignSwitch'
 
 export function generateMetadata(): Metadata {
   return {
@@ -101,6 +102,7 @@ export default function RootLayout({
             {children}
           </ToastProvider>
         </AuthProvider>
+        <DesignSwitch />
         <Analytics />
       </body>
     </html>

@@ -1,0 +1,44 @@
+/* Looks the same over both designs, so it carries its own colours and type. */
+.switch {
+  position: fixed;
+  z-index: 55;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(21, 32, 27, 0.1);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 6px 20px rgba(21, 32, 27, 0.1);
+  font: 500 12px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #4a544e;
+}
+.label { padding: 0 6px 0 8px; }
+.opt {
+  height: 28px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.opt:hover { background: rgba(21, 32, 27, 0.06); color: #15201b; }
+.opt[aria-pressed='true'] { background: #15201b; color: #fbfcfa; cursor: default; }
+.opt:focus-visible { outline: 2px solid #15201b; outline-offset: 2px; }
+
+/* the new design has its own bar along the bottom, so sit above it where the two would meet */
+@media (max-width: 1199px) {
+  .isNew { bottom: 64px; }
+}
+@media (max-width: 639px) {
+  .label { display: none; }
+}
