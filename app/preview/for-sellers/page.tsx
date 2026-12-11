@@ -19,7 +19,7 @@ export default function ForSellersPreviewPage() {
       <Nav base="/" />
       <ForSellers />
       <Footer />
-      <PreviewBar note="Design preview with sample buyers" options={[]} links={[{ label: 'For buyers', href: '/for-buyers' }, { label: 'Landing page', href: '/' }]} />
+      <PreviewBar note="Design preview, sample buyers" options={[]} links={[{ label: 'For buyers', href: '/for-buyers' }, { label: 'Landing page', href: '/' }]} />
     </div>
   )
 }

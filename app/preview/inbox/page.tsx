@@ -23,7 +23,7 @@ export default function InboxPreviewPage({ searchParams }: { searchParams: Param
       <Inbox key={JSON.stringify(searchParams)} empty={empty} open={searchParams.open} brief={searchParams.brief} />
       <Footer />
       <PreviewBar
-        note="Design preview with sample messages"
+        note="Design preview, sample messages"
         options={[
           { label: 'With messages', href: '/inbox', current: !empty },
           { label: 'Empty', href: '/inbox?state=empty', current: empty },

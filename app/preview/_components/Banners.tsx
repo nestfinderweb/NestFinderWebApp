@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { BUYER_OPTIONS, DISTRICTS, money, range } from './data'
+import PreviewChip from './PreviewChip'
 import { SCENES, type Spots } from './scenes'
 
 type Mode = 'seller' | 'buyer'
@@ -43,8 +44,8 @@ export default function HeroSwitch({ variant, children }: { variant: Variant; ch
     <>
       {variant === 'map' ? children : <Banner key={variant} variant={variant} />}
 
-      <p className="switch-chip">Design preview, sample data</p>
-      <nav className="switch glass" aria-label="Banner option">
+      <PreviewChip note="Design preview, sample data" />
+      <nav id="nf-options" className="switch glass" aria-label="Banner option">
         <span className="switch-note">Design preview, sample data</span>
         {VARIANTS.map(([id, label], i) => (
           <Link
@@ -236,6 +237,9 @@ function Banner({ variant }: { variant: Exclude<Variant, 'map'> }) {
                     maxLength={8}
                     spellCheck={false}
                     autoComplete="postal-code"
+                    autoCapitalize="characters"
+                    autoCorrect="off"
+                    enterKeyHint="search"
                     onChange={(e) => {
                       const next = e.target.value.toUpperCase()
                       setQuery(next)
@@ -360,6 +364,9 @@ function Banner({ variant }: { variant: Exclude<Variant, 'map'> }) {
                 }}
                 placeholder="Your postcode"
                 autoComplete="postal-code"
+                autoCapitalize="characters"
+                autoCorrect="off"
+                enterKeyHint="search"
                 spellCheck={false}
               />
             </label>

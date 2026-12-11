@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import BriefForm, { type BriefStart } from '../_components/BriefForm'
 import { display, mono } from '../_components/fonts'
+import PreviewChip from '../_components/PreviewChip'
 import { Footer, Nav } from '../_components/Sections'
 import '../preview.css'
 
@@ -62,8 +63,8 @@ export default function BuyPreviewPage({ searchParams }: { searchParams: Params 
       </main>
       <Footer />
 
-      <p className="switch-chip">Design preview, nothing is saved</p>
-      <nav className="switch glass" aria-label="Preview states">
+      <PreviewChip note="Design preview, nothing is saved" />
+      <nav id="nf-options" className="switch glass" aria-label="Preview states">
         <span className="switch-note">Design preview, nothing is saved</span>
         <Link className="switch-opt" href="/buy" aria-current={searchParams.example ? undefined : 'true'}>
           Blank

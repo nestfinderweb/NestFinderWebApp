@@ -264,7 +264,15 @@ export default function BriefForm({ start }: { start: BriefStart }) {
               id="bf-area"
               value={areaText}
               onChange={(e) => {
-                setAreaText(e.target.value)
+                const value = e.target.value
+                // phone keyboards don't say which key was pressed, so a typed space or comma is caught here as well
+                if (/[\s,]$/.test(value)) {
+                  const typed = value.replace(/[\s,]+$/, '')
+                  setAreaText(typed)
+                  addArea(typed)
+                  return
+                }
+                setAreaText(value)
                 if (areaHint) setAreaHint('')
               }}
               onKeyDown={(e) => {
@@ -278,6 +286,9 @@ export default function BriefForm({ start }: { start: BriefStart }) {
               onBlur={() => addArea(areaText)}
               placeholder={areas.length ? 'Add another' : 'SW11'}
               autoComplete="off"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              enterKeyHint="done"
               spellCheck={false}
             />
           </div>
@@ -290,7 +301,7 @@ export default function BriefForm({ start }: { start: BriefStart }) {
               <span className="bf-label">Lowest</span>
               <span className="bf-money">
                 <span aria-hidden="true">£</span>
-                <input value={min} onChange={(e) => setMin(e.target.value)} inputMode="decimal" placeholder="750k" autoComplete="off" />
+                <input value={min} onChange={(e) => setMin(e.target.value)} placeholder="750k" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
               </span>
               <span className="bf-help">{lo !== undefined ? pounds(lo) : ' '}</span>
             </label>
@@ -298,7 +309,7 @@ export default function BriefForm({ start }: { start: BriefStart }) {
               <span className="bf-label">Highest</span>
               <span className="bf-money">
                 <span aria-hidden="true">£</span>
-                <input value={max} onChange={(e) => setMax(e.target.value)} inputMode="decimal" placeholder="850k" autoComplete="off" />
+                <input value={max} onChange={(e) => setMax(e.target.value)} placeholder="850k" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
               </span>
               <span className="bf-help">{hi !== undefined ? pounds(hi) : ' '}</span>
             </label>
@@ -360,7 +371,7 @@ export default function BriefForm({ start }: { start: BriefStart }) {
           <label className="bf-label" htmlFor="bf-mail">
             Your email address
           </label>
-          <input id="bf-mail" className="bf-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
+          <input id="bf-mail" className="bf-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
           <p className="bf-help">We&rsquo;ll send a link to confirm it&rsquo;s you before homeowners can write to you</p>
           <div className="bf-submit">
             <button className="btn btn-ink" type="submit">

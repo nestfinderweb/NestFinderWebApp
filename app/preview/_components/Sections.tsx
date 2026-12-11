@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check, Lock, Plus } from 'lucide-react'
 import { DISTRICTS, money, range } from './data'
+import PreviewChip from './PreviewChip'
 
 const icon = { size: 18, strokeWidth: 1.5, 'aria-hidden': true } as const
 
@@ -11,7 +12,7 @@ export function Nav({ base = '' }: { base?: string }) {
       <div className="nav-bar glass">
         <Link href="/" className="brand" aria-label="NestFinder">
           <span className="brand-mark" aria-hidden="true" />
-          NestFinder
+          <span className="brand-name">NestFinder</span>
         </Link>
         <nav className="nav-links" aria-label="Sections">
           <a href={`${base}#how`}>How it works</a>
@@ -75,9 +76,9 @@ export function PreviewBar({
 }) {
   return (
     <>
-      {/* on small screens the note leaves the bar and sits above it, so it is never hidden */}
-      <p className="switch-chip">{note}</p>
-      <nav className="switch glass" aria-label="Preview states">
+      {/* on small screens the note leaves the bar and stays in the corner, so it is never hidden */}
+      <PreviewChip note={note} />
+      <nav id="nf-options" className="switch glass" aria-label="Preview states">
       <span className="switch-note">{note}</span>
       {options.map((o) => (
         <Link key={o.href} className="switch-opt" href={o.href} aria-current={o.current ? 'true' : undefined}>

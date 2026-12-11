@@ -21,7 +21,7 @@ export default function DashboardPreviewPage({ searchParams }: { searchParams: {
       <Dashboard key={String(empty)} empty={empty} />
       <Footer />
       <PreviewBar
-        note="Design preview with sample briefs"
+        note="Design preview, sample briefs"
         options={[
           { label: 'With briefs', href: '/dashboard', current: !empty },
           { label: 'Empty', href: '/dashboard?state=empty', current: empty },

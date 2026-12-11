@@ -260,14 +260,14 @@ function EditBrief({ brief, onSave, onCancel }: { brief: MyBrief; onSave: (next:
           <span className="bf-label">Lowest</span>
           <span className="bf-money">
             <span aria-hidden="true">£</span>
-            <input value={min} onChange={(e) => setMin(e.target.value)} inputMode="decimal" autoComplete="off" />
+            <input value={min} onChange={(e) => setMin(e.target.value)} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
           </span>
         </label>
         <label>
           <span className="bf-label">Highest</span>
           <span className="bf-money">
             <span aria-hidden="true">£</span>
-            <input value={max} onChange={(e) => setMax(e.target.value)} inputMode="decimal" autoComplete="off" />
+            <input value={max} onChange={(e) => setMax(e.target.value)} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
           </span>
         </label>
       </div>
@@ -310,7 +310,17 @@ function EditBrief({ brief, onSave, onCancel }: { brief: MyBrief; onSave: (next:
           <input
             id={`area-${brief.id}`}
             value={areaText}
-            onChange={(e) => setAreaText(e.target.value)}
+            onChange={(e) => {
+              const value = e.target.value
+              // phone keyboards don't say which key was pressed, so a typed space or comma is caught here as well
+              if (/[\s,]$/.test(value)) {
+                const typed = value.replace(/[\s,]+$/, '')
+                setAreaText(typed)
+                addArea(typed)
+                return
+              }
+              setAreaText(value)
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ',' || e.key === ' ') {
                 e.preventDefault()
@@ -322,6 +332,9 @@ function EditBrief({ brief, onSave, onCancel }: { brief: MyBrief; onSave: (next:
             onBlur={() => addArea(areaText)}
             placeholder="Add another"
             autoComplete="off"
+            autoCapitalize="characters"
+            autoCorrect="off"
+            enterKeyHint="done"
             spellCheck={false}
           />
         </div>

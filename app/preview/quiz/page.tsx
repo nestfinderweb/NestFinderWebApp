@@ -33,7 +33,7 @@ export default function QuizPreviewPage({ searchParams }: { searchParams: { post
       </main>
       <Footer />
       <PreviewBar
-        note="Design preview with sample buyers"
+        note="Design preview, sample buyers"
         options={DISTRICTS.map((d) => ({ label: d.code, href: `/quiz?postcode=${d.code}`, current: d.code === district.code }))}
         links={[
           { label: 'Market', href: `/market?postcode=${district.code}` },

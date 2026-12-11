@@ -52,7 +52,7 @@ export default function ContactForm() {
           <input id="ct-name" className="bf-input" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} autoComplete="name" />
         </Field>
         <Field id="ct-email" label="Email address" error={errors.email}>
-          <input id="ct-email" className="bf-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
+          <input id="ct-email" className="bf-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
         </Field>
       </div>
       <Field id="ct-message" label="Message" error={errors.message}>

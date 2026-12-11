@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowRight, ChevronDown, MapPin, X } from 'lucide-react'
 import { DISTRICTS, money, range, type Brief } from './data'
 import { MORE_BRIEFS } from './market-data'
+import PreviewChip from './PreviewChip'
 import { SCENES } from './scenes'
 
 const OUTWARD = /^([A-Z]{1,2}[0-9][A-Z0-9]?)(\s*[0-9][A-Z]{2})?$/
@@ -81,6 +82,9 @@ export function Lookup({ initial = '', warn }: { initial?: string; warn?: string
             }}
             placeholder="Your postcode"
             autoComplete="postal-code"
+            autoCapitalize="characters"
+            autoCorrect="off"
+            enterKeyHint="search"
             spellCheck={false}
           />
         </label>
@@ -383,7 +387,7 @@ export function Compose() {
       </label>
       <label>
         <span>Your email address</span>
-        <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
+        <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
       </label>
       <div className="m-send">
         <p>Used to connect you with this buyer</p>
@@ -431,8 +435,8 @@ function Filter({
 function PreviewBar({ code }: { code?: string }) {
   return (
     <>
-      <p className="switch-chip">Design preview, sample data</p>
-      <nav className="switch glass" aria-label="Preview states">
+      <PreviewChip note="Design preview, sample data" />
+      <nav id="nf-options" className="switch glass" aria-label="Preview states">
       <span className="switch-note">Design preview, sample data</span>
       {DISTRICTS.map((d) => (
         <Link key={d.code} className="switch-opt mono" href={`${HERE}?postcode=${d.code}`} aria-current={code === d.code ? 'true' : undefined}>

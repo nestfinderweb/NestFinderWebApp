@@ -42,3 +42,12 @@
 @media (max-width: 639px) {
   .label { display: none; }
 }
+/* on a phone the new design keeps one row at the bottom: its note on the left, this on the right, both thumb-sized */
+@media (max-width: 899px) {
+  .isNew {
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    height: 44px;
+  }
+  .isNew .opt { height: 36px; }
+}

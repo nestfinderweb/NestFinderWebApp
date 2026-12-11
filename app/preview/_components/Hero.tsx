@@ -217,6 +217,9 @@ export default function Hero({ children }: { children: React.ReactNode }) {
                     }}
                     placeholder="Your postcode"
                     autoComplete="postal-code"
+                    autoCapitalize="characters"
+                    autoCorrect="off"
+                    enterKeyHint="search"
                     spellCheck={false}
                   />
                 </label>

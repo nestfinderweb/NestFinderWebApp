@@ -25,7 +25,7 @@
   --accent-tint: var(--sage-tint);
 
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
-  --pad: max(20px, calc((100vw - 1280px) / 2));
+  --pad: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px), calc((100vw - 1280px) / 2));
 
   background: var(--paper);
   color: var(--ink);
@@ -33,6 +33,7 @@
   font-size: 16px;
   line-height: 1.55;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 .nfp[data-mode='buyer'] {
   --accent: var(--sea);
@@ -40,7 +41,7 @@
   --accent-tint: var(--sea-tint);
 }
 @media (min-width: 720px) {
-  .nfp { --pad: max(40px, calc((100vw - 1280px) / 2)); }
+  .nfp { --pad: max(40px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px), calc((100vw - 1280px) / 2)); }
 }
 
 .nfp *, .nfp *::before, .nfp *::after { box-sizing: border-box; }
@@ -965,12 +966,12 @@
 
 /* ---------- Inbox ---------- */
 .nfp .ib-tools { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
-.nfp .seg { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: rgba(21, 32, 27, 0.05); }
-.nfp .seg button { height: 40px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: 15px; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s var(--ease), color 0.16s var(--ease), box-shadow 0.16s var(--ease); }
-.nfp .seg button .mono { font-size: 12px; color: var(--ink-3); }
-.nfp .seg button:hover { color: var(--ink); }
-.nfp .seg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--hair), 0 2px 6px -2px rgba(21, 32, 27, 0.2); }
-.nfp .seg button:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+.nfp .ib-tools .seg { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: rgba(21, 32, 27, 0.05); }
+.nfp .ib-tools .seg button { height: 40px; padding: 0; border: 0; border-radius: 12px; background: none; font: inherit; font-size: 15px; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s var(--ease), color 0.16s var(--ease), box-shadow 0.16s var(--ease); }
+.nfp .ib-tools .seg button .mono { font-size: 12px; color: var(--ink-3); }
+.nfp .ib-tools .seg button:hover { color: var(--ink); }
+.nfp .ib-tools .seg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--hair), 0 2px 6px -2px rgba(21, 32, 27, 0.2); }
+.nfp .ib-tools .seg button:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
 .nfp .ib-search { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; border-radius: 14px; background: rgba(21, 32, 27, 0.04); box-shadow: inset 0 0 0 1px var(--hair-strong); color: var(--ink-3); transition: box-shadow 0.16s var(--ease), background-color 0.16s var(--ease); }
 .nfp .ib-search:focus-within { background: #fff; box-shadow: inset 0 0 0 2px var(--accent-deep); }
 .nfp .ib-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font: inherit; font-size: 16px; color: var(--ink); }
@@ -1012,8 +1013,8 @@
 
 @media (min-width: 720px) {
   .nfp .ib-tools { grid-template-columns: auto minmax(0, 320px) auto; justify-content: start; gap: 12px; }
-  .nfp .seg { grid-column: auto; grid-template-columns: repeat(3, auto); }
-  .nfp .seg button { padding: 0 16px; }
+  .nfp .ib-tools .seg { grid-column: auto; grid-template-columns: repeat(3, auto); }
+  .nfp .ib-tools .seg button { padding: 0 16px; }
 }
 @media (min-width: 900px) {
   .nfp .ib-body { padding-top: 24px; grid-template-columns: minmax(0, 1fr) 440px; }
@@ -1072,7 +1073,7 @@
 .nfp .qz-beds { grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 480px; }
 .nfp .qz-price { font-size: 40px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; transition: color 0.16s var(--ease); }
 .nfp .qz-price.is-unset { color: var(--ink-3); }
-.nfp .qz-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; max-width: 480px; height: 32px; margin: 8px 0 0; background: none; cursor: pointer; }
+.nfp .qz-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; max-width: 480px; height: 44px; margin: 2px 0 0; background: none; cursor: pointer; }
 .nfp .qz-range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--at), rgba(21, 32, 27, 0.12) var(--at)); }
 .nfp .qz-range::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(21, 32, 27, 0.12); }
 .nfp .qz-range::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--ink); }
@@ -1162,4 +1163,111 @@
 @media (min-width: 1000px) {
   .nfp .lg-grid { grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-top: 40px; }
   .nfp .lg-index { position: sticky; top: 104px; align-self: start; }
+}
+
+/* =====================================================================
+   Touch and phones: thumb-sized targets, one fixed row at the bottom,
+   safe areas, less glass
+   ===================================================================== */
+.nfp a, .nfp button, .nfp summary, .nfp label, .nfp input, .nfp select, .nfp textarea { touch-action: manipulation; -webkit-tap-highlight-color: rgba(21, 32, 27, 0.08); }
+/* Frames whose photograph is wider than they are. With overflow: hidden a frame can still be scrolled sideways when a
+   field inside it takes focus, which slid the whole banner off to one side on a phone; clip cannot be scrolled at all. */
+@supports (overflow: clip) {
+  .nfp .hero, .nfp .stop-view, .nfp .side, .nfp .closing, .nfp .ban-a-frame, .nfp .ban-b, .nfp .ban-q, .nfp .mk-frame,
+  .nfp .m-photo, .nfp .bf-preview, .nfp .db-photo, .nfp .au-brief { overflow: clip; }
+}
+/* photographs that run to the edge of the screen stay clear of a notch when the phone is on its side */
+.nfp .ban-a, .nfp .mk-head { padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+.nfp .switch-chip { text-decoration: none; }
+.nfp .switch-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nfp .switch-chip svg { flex: none; color: var(--ink-3); }
+
+/* a finger leaves :hover switched on after a tap, so nothing should stay lifted or tinted */
+@media (hover: none) {
+  .nfp .tag:hover .tag-body, .nfp .pin:hover .pin-body, .nfp .db-msgs:hover svg, .nfp .au-board-foot a:hover svg { transform: none; }
+  .nfp .btn-ink:hover { background: var(--ink); }
+  .nfp .btn-quiet:hover { background: rgba(21, 32, 27, 0.05); }
+}
+
+@media (max-width: 899px) {
+  /* ---- nav ---- */
+  .nfp .nav { top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .nfp .nav-bar { padding: 0 6px 0 14px; gap: 8px; }
+  .nfp .nav .btn-sm { height: 44px; padding: 0 14px; border-radius: 12px; }
+  .nfp .nav-signin, .nfp .nav-links.is-app a { height: 44px; }
+  .nfp .nav:has(.is-app) .nav-bar { padding: 0 6px 0 12px; }
+  .nfp .brand { position: relative; }
+  .nfp .brand::after { content: ''; position: absolute; inset: -8px; }
+  .nfp .nav-count { font-size: 12px; }
+
+  /* ---- controls ---- */
+  .nfp .btn-sm { height: 44px; padding: 0 14px; border-radius: 12px; }
+  .nfp .seg.glass button { height: 44px; padding: 0 20px; font-size: 15px; }
+  .nfp .seg.glass .seg-thumb { border-radius: 11px; }
+  .nfp .ib-tools .seg button { height: 44px; }
+  .nfp .try { height: 36px; padding: 0 12px; border-radius: 10px; font-size: 13px; overflow: visible; }
+  .nfp .try::before { content: ''; position: absolute; inset: -6px -1px; }
+  .nfp .try.is-timed::after { left: 10px; right: 10px; bottom: 4px; border-radius: 1px; }
+  .nfp .pager button { width: 44px; }
+  /* the choices inside the buying sentence: a little more air between the lines, and each one takes a tap from just outside its edge */
+  .nfp .ban .sentence p { line-height: 2.6; }
+  .nfp .ban .pick select { inset: -8px -2px; width: calc(100% + 4px); height: calc(100% + 16px); }
+  .nfp .q-sentence .pick select { inset: -3px -2px; height: calc(100% + 6px); }
+  .nfp .bf-chip { height: 44px; padding: 0 16px; }
+  .nfp .bf-tags input { height: 44px; }
+  .nfp .bf-tagchip { height: 44px; }
+  .nfp .bf-tagchip button { position: relative; width: 36px; height: 36px; }
+  .nfp .bf-tagchip button::after { content: ''; position: absolute; inset: -4px -4px -4px -8px; }
+  .nfp .q-field input { height: 44px; }
+  .nfp .db-msgs { height: 44px; }
+  .nfp .db-side-head a, .nfp .mk-count button { position: relative; }
+  .nfp .db-side-head a::after, .nfp .mk-count button::after { content: ''; position: absolute; inset: -12px -8px; }
+  .nfp .au-board-foot a { min-height: 44px; }
+  .nfp .si-back { height: 44px; margin: -14px 0 6px -4px; }
+  .nfp .lg-index ol { gap: 0; }
+  .nfp .lg-index a { min-height: 44px; }
+  .nfp .m-close { top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nfp .foot-cols ul { gap: 0; margin-top: 4px; }
+  .nfp .foot-cols a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* links inside a sentence: the same words, a taller place to tap */
+  .nfp .si-foot a, .nfp .mk-foot a, .nfp .qa .lede a { padding-block: 12px; }
+  .nfp .si-foot button, .nfp .ib-scope button { padding-block: 12px; margin-block: -12px; }
+  .nfp .switch-opt .mono { font-size: 12px; }
+  .nfp .map-label { font-size: 12px; }
+  .nfp .map-label small { font-size: 11px; }
+
+  /* ---- the bottom of the screen: one fixed row, and the preview options move into the page ---- */
+  .nfp { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  .nfp .foot { padding-bottom: 8px; }
+  .nfp .switch {
+    position: static; transform: none; width: fit-content; max-width: calc(100% - 24px); height: 52px; margin: 16px auto; overflow-x: auto; scroll-margin-top: 96px;
+    background: var(--surface); border-color: transparent; box-shadow: inset 0 0 0 1px var(--hair-strong);
+  }
+  .nfp .switch-opt { flex: none; height: 44px; padding: 0 12px; }
+  .nfp .switch-chip {
+    left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); height: 44px; gap: 4px; padding: 0 8px 0 10px;
+    max-width: calc(100vw - 132px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    background: rgba(251, 252, 250, 0.94); box-shadow: 0 6px 20px rgba(21, 32, 27, 0.1);
+  }
+  /* the sheet that comes up over the market and the inbox ends above the home indicator */
+  .nfp .m-detail .m-body, .nfp .m-detail .ib-read { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---- glass: blur only where a photograph really shows through, and less of it ---- */
+  .nfp .glass { -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+  .nfp .tag-body.glass, .nfp .pin-body.glass, .nfp .seg.glass, .nfp .badge.glass, .nfp .locked.glass, .nfp .bubble.them, .nfp .btn.glass, .nfp .switch.glass {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .nfp .tag-body.glass, .nfp .pin-body.glass, .nfp .badge.glass, .nfp .locked.glass, .nfp .bubble.them, .nfp .btn.glass { background: rgba(255, 255, 255, 0.9); }
+  .nfp .seg.glass { background: rgba(255, 255, 255, 0.72); }
+}
+/* the narrowest phones: keep the nav on one line */
+@media (max-width: 389px) {
+  .nfp .brand { font-size: 17px; }
+  .nfp .nav-signin { padding: 0 8px; }
+  .nfp .nav .btn-sm { padding: 0 12px; }
+  .nfp .nav-links.is-app a { padding: 0 8px; }
+}
+@media (max-width: 339px) {
+  .nfp .brand-name { display: none; }
+  .nfp .nav:has(.is-app) .brand { display: none; }
 }

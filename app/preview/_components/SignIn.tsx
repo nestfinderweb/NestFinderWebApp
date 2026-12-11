@@ -64,6 +64,11 @@ export default function SignIn({ start }: { start: 'email' | 'code' }) {
                 }}
                 placeholder="you@example.com"
                 autoComplete="email"
+                inputMode="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="send"
               />
               {error && (
                 <p className="bf-error" role="alert">
